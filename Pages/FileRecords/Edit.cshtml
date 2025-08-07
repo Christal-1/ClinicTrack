@@ -1,0 +1,52 @@
+﻿@page "{id:int}"
+@model ClinicTrack.Web.Pages.FileRecords.EditModel
+@{
+    ViewData["Title"] = "Edit File Record";
+}
+
+<h2>Edit Patient File</h2>
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <input type="hidden" asp-for="FileRecord.Id" />
+
+    <div class="mb-3">
+        <label asp-for="FileRecord.PatientFullName" class="form-label"></label>
+        <input asp-for="FileRecord.PatientFullName" class="form-control" />
+        <span asp-validation-for="FileRecord.PatientFullName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FileRecord.DateCreated" class="form-label"></label>
+        <input asp-for="FileRecord.DateCreated" class="form-control" type="date" />
+        <span asp-validation-for="FileRecord.DateCreated" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FileRecord.Status" class="form-label"></label>
+        <select asp-for="FileRecord.Status" class="form-select">
+            <option value="">-- Select Status --</option>
+            <option value="In Use">In Use</option>
+            <option value="Archived">Archived</option>
+            <option value="Missing">Missing</option>
+        </select>
+        <span asp-validation-for="FileRecord.Status" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FileRecord.AssignedClerk" class="form-label"></label>
+        <select asp-for="FileRecord.AssignedClerk" class="form-select"
+                asp-items="Model.ClerkOptions">
+            <option value="">-- Select Clerk --</option>
+        </select>
+        <span asp-validation-for="FileRecord.AssignedClerk" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a asp-page="/FileRecords/Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

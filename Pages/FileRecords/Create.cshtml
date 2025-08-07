@@ -1,0 +1,58 @@
+﻿@page
+@model ClinicTrack.Web.Pages.FileRecords.CreateModel
+
+@{
+    ViewData["Title"] = "Create File Record";
+}
+
+<h2>Create New File Record</h2>
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="FileRecord.PatientFullName" class="form-label"></label>
+        <select asp-for="FileRecord.PatientFullName" class="form-select" asp-items="Model.PatientOptions">
+            <option value="">-- Select Patient --</option>
+        </select>
+        <span asp-validation-for="FileRecord.PatientFullName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FileRecord.FileNumber" class="form-label"></label>
+        <input asp-for="FileRecord.FileNumber" class="form-control" />
+        <span asp-validation-for="FileRecord.FileNumber" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FileRecord.CurrentLocation" class="form-label"></label>
+        <input asp-for="FileRecord.CurrentLocation" class="form-control" />
+        <span asp-validation-for="FileRecord.CurrentLocation" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FileRecord.Status" class="form-label"></label>
+        <select asp-for="FileRecord.Status" class="form-select">
+            <option>Available</option>
+            <option>In Use</option>
+            <option>Missing</option>
+            <option>Archived</option>
+        </select>
+        <span asp-validation-for="FileRecord.Status" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FileRecord.AssignedClerk" class="form-label"></label>
+        <select asp-for="FileRecord.AssignedClerk" class="form-select" asp-items="@(new SelectList(Model.ClerkOptions))">
+            <option value="">-- Select Clerk --</option>
+        </select>
+        <span asp-validation-for="FileRecord.AssignedClerk" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-page="Index" class="btn btn-secondary ms-2">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

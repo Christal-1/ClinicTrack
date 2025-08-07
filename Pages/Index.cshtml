@@ -4,7 +4,33 @@
     ViewData["Title"] = "Home page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<div class="text-center mt-5"> 
+    <h1 class="display-4">Welcome to ClinicTrack 🏥</h1> 
+    <p class="lead">Your lightweight clinic file and staff management system.</p> 
+    <p>Welcome, @User.Identity.Name 👋</p> </div>
+<div class="row mt-4"> <div class="col-md-3"> 
+    <div class="alert alert-info"> <strong>Total Files:</strong> 128 </div> 
+    </div> <div class="col-md-3"> <div class="alert alert-warning"> 
+        <strong>Missing Files:</strong> 3 </div> </div> 
+        <div class="col-md-3"> <div class="alert alert-success"> 
+            <strong>Files In Use:</strong> 12 </div> </div> 
+            <div class="col-md-3"> <div class="alert alert-primary">
+                <strong>Staff On Duty:</strong> 5 </div> </div> </div>
+<div class="row mt-4"> <div class="col-md-4"> <h3>📁 File Records</h3>
+    <p>View and manage physical patient files.</p>
+    
+    <a asp-page="/FileRecords/Index" class="btn btn-primary">Go to Files</a>
+
+</div> <div class="col-md-4"> <h3>🧑‍💼 Staff Scheduling</h3>
+    <p>Manage shift schedules for clerks and nurses.</p> 
+    <a asp-page="/StaffSchedule/Index" class="btn btn-primary">View Schedule</a> 
+</div> <div class="col-md-4"> <h3>🔍 File Status</h3>
+    <p>Track missing, overdue, or in-use files.</p>
+    <a asp-page="/FileStatus/Index" class="btn btn-primary">Check Status</a>
+</div> </div>
+<h4 class="mt-5">Today’s Shifts</h4>
+<ul> <li>Nurse One – 08:00 to 16:00</li>
+    <li>Clerk One – 09:00 to 17:00</li> 
+    <li>Nurse Two – 12:00 to 20:00</li> </ul>
+<div class="alert alert-danger mt-4"> <strong>Alert:</strong>
+    2 files are overdue for return! </div>

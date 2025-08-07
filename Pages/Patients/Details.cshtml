@@ -1,0 +1,29 @@
+﻿@page "{id:int}"
+@model ClinicTrack.Web.Pages.Patients.DetailsModel
+@using ClinicTrack.Web.Helpers
+
+@{
+    ViewData["Title"] = "Patient Details";
+}
+
+<h2>Patient Details</h2>
+
+<dl class="row">
+    <dt class="col-sm-2">Full Name</dt>
+    <dd class="col-sm-10">@Model.Patient.FullName</dd>
+
+    <dt class="col-sm-2">Date of Birth</dt>
+    <dd class="col-sm-10">@Model.Patient.DateOfBirth.ToShortDateString()</dd>
+
+    <dt class="col-sm-2">Gender</dt>
+    <dd class="col-sm-10">@Model.Patient.Gender</dd>
+
+    <dt class="col-sm-2">Contact Number</dt>
+    <dd class="col-sm-10">@Model.Patient.ContactNumber</dd>
+
+    <dt class="col-sm-2">Address</dt>
+    <dd class="col-sm-10">@Model.Patient.Address</dd>
+</dl>
+
+<a asp-page="@PageRoutes.PatientEdit" asp-route-id="@Model.Patient.Id" class="btn btn-warning">Edit</a>
+<a asp-page="@PageRoutes.PatientIndex" class="btn btn-secondary">Back to List</a>

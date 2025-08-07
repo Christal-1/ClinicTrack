@@ -1,0 +1,30 @@
+﻿@page "{id:int}"
+@using ClinicTrack.Web.Helpers
+@model ClinicTrack.Web.Pages.FileRecords.DetailsModel
+
+@{
+    ViewData["Title"] = "File Record Details";
+}
+
+<h2>File Record Details</h2>
+
+@if (Model.FileRecord != null)
+{
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">@Model.FileRecord.PatientFullName</h5>
+            <p class="card-text"><strong>File Number:</strong> @Model.FileRecord.FileNumber</p>
+            <p class="card-text"><strong>Current Location:</strong> @Model.FileRecord.CurrentLocation</p>
+            <p class="card-text"><strong>Status:</strong> @Model.FileRecord.Status</p>
+            <p class="card-text"><strong>Last Moved:</strong> @Model.FileRecord.LastMoved.ToShortDateString()</p>
+            <p class="card-text"><strong>Date Created:</strong> @Model.FileRecord.DateCreated.ToShortDateString()</p>
+            <p class="card-text"><strong>Assigned Clerk:</strong> @Model.FileRecord.AssignedClerk</p>
+
+            <a asp-page="@PageRoutes.FileRecordIndex" class="btn btn-secondary mt-3">Back to List</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">File record not found.</div>
+}
